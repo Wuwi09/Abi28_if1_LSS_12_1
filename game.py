@@ -21,7 +21,13 @@ class Spieler(Charakter):
         self.hand = hand
 
     def inventarAnzeigen(self):
-        print(self.inventar)
+        Index = 1
+        for item in self.inventar:                                          #Geht als Schleife durch alle Items in der List 
+            Ausgabe = ""
+            if item is self.hand:
+                Ausgabe = " <- in der Hand"                                #Zeigt an welches Item in der Hand ist
+            print("  " + str(Index) + ": " + str(item) + Ausgabe)
+            Index += 1
 
     def handAendern(self, slot):
         self.hand = self.inventar[slot - 1]
@@ -44,17 +50,19 @@ class Waffe:
         self.name = name
 
     def __str__(self):                                                      #__str__ ist wie __init__ ein von python definierte Funktion die kontorliert was passiert wenn man ein Objekt printed. Hier: 'Name' (Power 'Power') z.B. Schwert (Power 10)
-        return str(self.name) + "(Power " + str(self.power) + ")"
+        return str(self.name) + " (Power " + str(self.power) + ")"
 
 class Raum:
-    def __init__(self,HatGegner):
+    def __init__(self,HatGegner,Gegner):
         self.HatGegner = HatGegner
+        self.Gegner = Gegner
 
-    def karte_erzeugen():
+    def karte_erzeugen(self):
         Raeume = []
         for _ in range(RaumAnzahl):
-            HatGegner = random.random() < GegnerChance                     #Wahr oder Falsch(Boolschere Wert) mit Wahr wenn die zufällige Zahl zwischen 0 und 1 kleiner als die gegener Chance ist
-            Raeume.append(Raum(HatGegner))                                  #Erzeugt ein Objekt der Klasse Raum das entweder einen Gegner hat oder nicht
+            HatGegner = random.random() < GegnerChance                      
+            #Wahr oder Falsch(Boolschere Wert) mit Wahr wenn die zufällige Zahl zwischen 0 und 1 kleiner als die gegener Chance ist
+            Raeume.append(Raum(HatGegner, None))                                  #Erzeugt ein Objekt der Klasse Raum das entweder einen Gegner hat oder nicht
         return Raeume
 
 def LebenFuerLevel(level):                                                  #Leicht Änderbar wie viele Leben der Spieler hat je nach dem was sein Level ist
@@ -62,4 +70,4 @@ def LebenFuerLevel(level):                                                  #Lei
 
 def StaerkeFuerLevel(level):                                                #Gleich wie oben nur für Stärke
     return 5 + level * 2
-    
+
