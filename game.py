@@ -11,7 +11,7 @@ class Charakter:
         if CriticalHit:
             print("Der Gegner hat einen kritischen Treffer gelandet!")
             return round(self.Staerke*(random.uniform(2, 2.5)))                             #random.uniform gibt eine zufällige Zahl zwischen 2.0 und 2.5 zurück, damit der Schaden nicht immer gleich ist. Wird auf die nächste ganze Zahl gerundet
-        return round(self.Staerke*(random.uniform(0.9, 1.1)))                               #s.o. aber ein bisschen weniger schaden als der Spieler im durchschnitt
+        return round(self.Staerke*(random.uniform(0.9, 1.1)))                               #s.o. aber ein bisschen weniger Schaden als der Spieler im durchschnitt
 
         
     def Angreifen(self, Ziel):                                                              #Angreifen     
@@ -43,7 +43,7 @@ class Spieler(Charakter):
         self.Staerke = StaerkeFuerLevel(self.Level)
 
     def SchadenBerechnen(self):                                                             #Gleiche Methode wie oben nur + Waffen Power
-        return round(self.Staerke*(random.uniform(0.95, 1.2)) + self.Hand.Power)            #s.o. aber ein bisschen mehr schaden als der Gegner im durchschnitt
+        return round(self.Staerke*(random.uniform(0.95, 1.2)) + self.Hand.Power)            #s.o. aber ein bisschen mehr Schaden als der Gegner im durchschnitt
 
 
 class Gegner(Charakter):
@@ -57,7 +57,7 @@ class Waffe:
         self.Power = Power
         self.Name = Name
 
-    def __str__(self):                                                                      #__str__ ist wie __init__ eine von python definierte Funktion die kontrolliert was passiert wenn man ein Objekt printed. Hier: 'Name' (Power 'Power') z.B. Schwert (Power 10)
+    def __str__(self):                                                                      #__str__ ist wie __init__ eine von Python definierte Funktion die kontrolliert was passiert wenn man ein Objekt printed. Hier: 'Name' (Power 'Power') z.B. Schwert (Power 10)
         return str(self.Name) + " (Power " + str(self.Power) + ")"
 
 class Raum:
@@ -83,13 +83,13 @@ def KarteErzeugen():
         if i == RaumAnzahl - 1:                                                             #Damit der letzte Raum immer einen Gegner hat
             HatGegner = True
         else:
-            HatGegner = random.random() < GegnerChance                                      #Wahr oder Falsch(Boolesche Wert) mit Wahr wenn die zufällige Zahl zwischen 0 und 1 kleiner als die gegener Chance ist
+            HatGegner = random.random() < GegnerChance                                      #Wahr oder Falsch(Boolescher Wert) mit Wahr wenn die zufällige Zahl zwischen 0 und 1 kleiner als die Gegnerchance ist
         Raeume.append(Raum(HatGegner, None))                                                #Erzeugt ein Objekt der Klasse Raum das entweder einen Gegner hat oder nicht
     return Raeume
 
 def GegnerErzeugen(Spieler):                                                                #Erzeugt einen Gegner der in etwa auf dem Level des Spielers ist und gibt ihm ein zufälliges Loot Item
     if Spieler.Level == 1:                                                                  #Damit der Gegner nicht unter Level 1 ist
-        GegnerLevel = 1                                                                     #Wenn der Spieler Level 1 ist, ist der Gegener auch Level 1 damit der Spieler nicht direkt verliert
+        GegnerLevel = 1                                                                     #Wenn der Spieler Level 1 ist, ist der Gegner auch Level 1 damit der Spieler nicht direkt verliert
     else:
         GegnerLevel = max(1, random.randint(Spieler.Level - 2, Spieler.Level + 5))          #2 Level weniger bis 5 Level mehr als der Spieler mind. 1
     LootName = random.choice(WaffenListe)                                                   #Zufällige Waffe aus der Waffen Liste
@@ -144,11 +144,11 @@ def Main():
                 KampfRunde(Held, AktuellerRaum)
             else:
                 print("Hier ist kein Gegner.")
-        elif Eingabe == "2":                                                                #Lässt den Spieler Vorbeilaufen, aber nur wenn er noch Weglaufen kann (max. 2 Mal).
-            if Vorbeilaufen > 0 and Position != len(Karte)  -1:                             #Erhöht die Position und somit in welchem Raum der Spiel ist. Er geht somit eine Raum weiter. Außer im letzten Raum(Raum 10 mit index 9). 
+        elif Eingabe == "2":                                                                #Lässt den Spieler Vorbeilaufen, aber nur wenn er noch vorbeilaufen kann (max. 2 Mal).
+            if Vorbeilaufen > 0 and Position != len(Karte)  -1:                             #Erhöht die Position und somit in welchem Raum der Spieler ist. Er geht somit einen Raum weiter. Außer im letzten Raum(Raum 10 mit Index 9). 
                 Position += 1
                 Vorbeilaufen -= 1
-                print("Du läufst weg. Du kannst noch " + str(Vorbeilaufen) + " Mal vorbeilaufen.")
+                print("Du läufst vorbei. Du kannst noch " + str(Vorbeilaufen) + " Mal vorbeilaufen.")
             else:
                 print("Du kannst nicht mehr vorbeilaufen.")
 
